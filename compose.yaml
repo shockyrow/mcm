@@ -1,0 +1,11 @@
+services:
+  dev:
+    image: golang:latest
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    environment:
+      - "GOCACHE=/tmp/.cache"
+    volumes:
+      - ".:/app"
+      - "~/.cache/go:/go"
+      - "/etc/passwd:/etc/passwd:ro"
